@@ -43,3 +43,7 @@ next-env.d.ts
 # Windsurf
 .windsurfrules
 global_rules.md
+
+# Agent Skills
+skills-lock.json
+.agents/

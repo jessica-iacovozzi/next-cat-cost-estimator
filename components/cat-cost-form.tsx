@@ -47,7 +47,7 @@ export default function CatCostForm({ onSubmit }: { onSubmit: (data: CatCostForm
   }
 
   return (
-    <Card className="flex-none p-5 shadow-lg rounded-xl">
+    <Card className="flex-none p-5">
       <CardHeader>
         <CardTitle>Quebec Annual Cost of Care Estimator</CardTitle>
       </CardHeader>
@@ -63,7 +63,7 @@ export default function CatCostForm({ onSubmit }: { onSubmit: (data: CatCostForm
                 <Input {...field} id="name" labelledBy="name-label" describedBy={`${errors.name ? " name-error" : "name-help"}`} aria-invalid={Boolean(errors?.name)} aria-label="Name of Cat" title="Name" placeholder="Bella" className="placeholder:text-muted-foreground" />
               )}
             />
-            {errors.name && <p id="name-error" role="alert" className="text-red-500 text-sm">{errors.name.message}</p>}
+            {errors.name && <p id="name-error" role="alert" className="text-destructive text-sm">{errors.name.message}</p>}
             <VisuallyHidden id="name-help">Enter the name of your cat.</VisuallyHidden>
           </div>
 
@@ -86,7 +86,7 @@ export default function CatCostForm({ onSubmit }: { onSubmit: (data: CatCostForm
                 </Select>
               )}
             />
-            {errors.lifeStage && <p id="lifeStage-error" role="alert" className="text-red-500 text-sm">{errors.lifeStage.message}</p>}
+            {errors.lifeStage && <p id="lifeStage-error" role="alert" className="text-destructive text-sm">{errors.lifeStage.message}</p>}
             <VisuallyHidden id="lifeStage-help">Select the life stage of your cat.</VisuallyHidden>
           </div>
 
@@ -105,7 +105,7 @@ export default function CatCostForm({ onSubmit }: { onSubmit: (data: CatCostForm
                 </Select>
               )}
             />
-            {errors.sex && <p id="sex-error" role="alert" className="text-red-500 text-sm">{errors.sex.message}</p>}
+            {errors.sex && <p id="sex-error" role="alert" className="text-destructive text-sm">{errors.sex.message}</p>}
             <VisuallyHidden id="sex-help">Select the sex of your cat.</VisuallyHidden>
           </div>
 
@@ -122,7 +122,7 @@ export default function CatCostForm({ onSubmit }: { onSubmit: (data: CatCostForm
                 </Select>
               )}
             />
-            {errors.lifestyle && <p id="lifestyle-error" role="alert" className="text-red-500 text-sm">{errors.lifestyle.message}</p>}
+            {errors.lifestyle && <p id="lifestyle-error" role="alert" className="text-destructive text-sm">{errors.lifestyle.message}</p>}
             <VisuallyHidden id="lifestyle-help">Select whether your cat lives indoors or outdoors.</VisuallyHidden>
           </div>
 

@@ -14,7 +14,7 @@ export default async function ForgotPassword(props: {
     <>
       <form className="flex-1 flex flex-col w-full gap-2 text-foreground [&>input]:mb-6 min-w-64 max-w-64 mx-auto" aria-label="Password Reset Form">
         <div>
-          <h1 className="text-2xl font-medium">Reset Password</h1>
+          <h1 className="font-display text-2xl font-semibold">Reset Password</h1>
           <p className="text-sm text-secondary-foreground">
             Already have an account?{" "}
             <Link className="text-primary underline" href="/sign-in">

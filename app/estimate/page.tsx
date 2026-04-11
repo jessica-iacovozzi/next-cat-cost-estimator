@@ -119,7 +119,7 @@ export default function Estimate() {
               {loading ? (
                 <BreakdownSkeletonLoader />
               ) : breakdown.length > 0 ? (
-                <Card className="w-full shadow-md rounded-xl">
+                <Card className="w-full">
                   <CardHeader className="flex flex-col">
                     <div className="flex">
                       <CardTitle className="px-3 w-2/3">Estimated Annual Cost Breakdown</CardTitle>
@@ -162,8 +162,8 @@ export default function Estimate() {
                       {breakdown
                           .map((item) => (
                           <tr key={item.name}>
-                              <td className="p-3 border-b border-slate-200">
-                              <p className="block text-sm text-slate-800 flex items-center gap-1">
+                              <td className="p-3 border-b border-border/60">
+                              <p className="text-sm text-foreground flex items-center gap-1">
                                   {item.name}
                                   {item.tooltip && item.tooltip.length > 0 && (
                                     <InfoTooltip content={item.tooltip}>
@@ -172,8 +172,8 @@ export default function Estimate() {
                                   )}
                               </p>
                               </td>
-                              <td className="p-3 border-b border-slate-200 text-center">
-                              <p className="block text-sm text-slate-800">
+                              <td className="p-3 border-b border-border/60 text-center">
+                              <p className="block text-sm text-foreground">
                                   {item.cost}$
                               </p>
                               </td>
@@ -182,10 +182,10 @@ export default function Estimate() {
                       </tbody>
                       <tfoot>
                       <tr>
-                          <td className="p-4 text-left font-bold text-red-600 border-t border-slate-300">
+                          <td className="p-4 text-left font-bold text-primary border-t border-border">
                           Total:
                           </td>
-                          <td className="p-4 font-semibold text-red-600 border-t border-slate-300">
+                          <td className="p-4 font-semibold text-primary border-t border-border">
                           {breakdown.reduce((acc, item) => acc + item.cost, 0)}$
                           </td>
                       </tr>

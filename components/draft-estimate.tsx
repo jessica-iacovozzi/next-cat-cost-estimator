@@ -169,7 +169,7 @@ export default function DraftEstimate({ estimateId, estimateName }: DraftEstimat
                 <CustomExpenseForm onSubmit={handleCreateExpense} />
             </DialogContent>
         </Dialog>
-        <Card className="flex-1 w-full min-w-fit shadow-md rounded-xl">
+        <Card className="flex-1 w-full min-w-fit">
           <CardHeader className="flex flex-col">
             <div className="flex md:justify-between">
                 <CardTitle className="px-3 w-2/3 md:w-auto">Estimated Annual Cost Breakdown</CardTitle>
@@ -211,14 +211,14 @@ export default function DraftEstimate({ estimateId, estimateName }: DraftEstimat
                                 setDragOverExpense(null);
                             }
                         }}
-                        className={dragOverExpense?.index === index ? 'bg-slate-100' : ''}
+                        className={dragOverExpense?.index === index ? 'bg-accent' : ''}
                     >
-                        <td className="w-10 border-b border-slate-200 text-center cursor-move">
+                        <td className="w-10 border-b border-border/60 text-center cursor-move">
                             <div className="flex justify-center items-center">
-                                <GripHorizontal size={16} className="text-slate-500" />
+                                <GripHorizontal size={16} className="text-muted-foreground" />
                             </div>
                         </td>
-                        <td className="p-3 border-b border-slate-200">
+                        <td className="p-3 border-b border-border/60">
                             <div className="flex items-center gap-1">
                                 <input
                                     type="text"
@@ -230,7 +230,7 @@ export default function DraftEstimate({ estimateId, estimateName }: DraftEstimat
                                         newBreakdown[index].name = e.target.value;
                                         setBreakdown(newBreakdown);
                                     }}
-                                    className={`block w-full text-sm text-slate-800 ${editingExpenseIndices.includes(index) ? 'bg-slate-50 focus:outline-none focus:ring-1 focus:ring-slate-300' : 'bg-transparent focus:outline-none'} border-none rounded px-2 py-1 ${!editingExpenseIndices.includes(index) ? 'cursor-default' : ''}`}
+                                    className={`block w-full text-sm text-foreground ${editingExpenseIndices.includes(index) ? 'bg-accent/50 focus:outline-none focus:ring-1 focus:ring-primary/30' : 'bg-transparent focus:outline-none'} border-none rounded px-2 py-1 ${!editingExpenseIndices.includes(index) ? 'cursor-default' : ''}`}
                                 />
                                 {item.tooltip && item.tooltip.length > 0 && (
                                     <InfoTooltip content={item.tooltip}>
@@ -239,7 +239,7 @@ export default function DraftEstimate({ estimateId, estimateName }: DraftEstimat
                                 )}
                             </div>
                         </td>
-                        <td className="p-3 border-b border-slate-200 w-[10%]">
+                        <td className="p-3 border-b border-border/60 w-[10%]">
                             <input
                                 type="number"
                                 value={item.cost}
@@ -250,10 +250,10 @@ export default function DraftEstimate({ estimateId, estimateName }: DraftEstimat
                                     newBreakdown[index].cost = Number(e.target.value);
                                     setBreakdown(newBreakdown);
                                 }}
-                                className={`block w-full text-sm text-end text-slate-800 ${editingExpenseIndices.includes(index) ? 'bg-slate-50 focus:outline-none focus:ring-1 focus:ring-slate-300' : 'bg-transparent focus:outline-none'} border-none rounded px-2 py-1 ${!editingExpenseIndices.includes(index) ? 'cursor-default' : ''}`}
+                                className={`block w-full text-sm text-end text-foreground ${editingExpenseIndices.includes(index) ? 'bg-accent/50 focus:outline-none focus:ring-1 focus:ring-primary/30' : 'bg-transparent focus:outline-none'} border-none rounded px-2 py-1 ${!editingExpenseIndices.includes(index) ? 'cursor-default' : ''}`}
                             />
                         </td>
-                        <td className="p-3 border-b border-slate-200 w-10 text-center">
+                        <td className="p-3 border-b border-border/60 w-10 text-center">
                             <button 
                                 onClick={() => {
                                     if (editingExpenseIndices.includes(index)) {
@@ -280,16 +280,16 @@ export default function DraftEstimate({ estimateId, estimateName }: DraftEstimat
                                         toggleEditMode(index);
                                     }
                                 }}
-                                className="text-slate-500 hover:text-green-500 transition-colors"
+                                className="text-muted-foreground hover:text-primary transition-colors"
                                 aria-label={editingExpenseIndices.includes(index) ? "Save expense" : "Edit expense"}
                             >
                                 {editingExpenseIndices.includes(index) ? <Check size={16} /> : <Pencil size={16} />}
                             </button>
                         </td>
-                        <td className="p-3 border-b border-slate-200 w-10 text-center">
+                        <td className="p-3 border-b border-border/60 w-10 text-center">
                             <button 
                                 onClick={() => handleDeleteExpense(index)}
-                                className="text-slate-500 hover:text-red-500 transition-colors"
+                                className="text-muted-foreground hover:text-destructive transition-colors"
                                 aria-label="Delete expense"
                             >
                                 <Trash2 size={16} />
@@ -300,15 +300,15 @@ export default function DraftEstimate({ estimateId, estimateName }: DraftEstimat
                 </tbody>
                 <tfoot>
                 <tr>
-                    <td className="w-10 border-t border-slate-300"></td>
-                    <td className="p-4 text-left font-bold text-red-600 border-t border-slate-300">
+                    <td className="w-10 border-t border-border"></td>
+                    <td className="p-4 text-left font-bold text-primary border-t border-border">
                     Total:
                     </td>
-                    <td className="p-4 text-end font-semibold text-red-600 border-t border-slate-300">
+                    <td className="p-4 text-end font-semibold text-primary border-t border-border">
                     {breakdown.reduce((acc, item) => acc + item.cost, 0)}$
                     </td>
-                    <td className="w-10 border-t border-slate-300"></td>
-                    <td className="w-10 border-t border-slate-300"></td>
+                    <td className="w-10 border-t border-border"></td>
+                    <td className="w-10 border-t border-border"></td>
                 </tr>
                 </tfoot>
             </table>

@@ -11,7 +11,7 @@ export const updateSession = async (request: NextRequest) => {
 
   const supabase = createServerClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_DEFAULT_KEY!,
     {
       cookies: {
         getAll() {
@@ -19,21 +19,20 @@ export const updateSession = async (request: NextRequest) => {
         },
         setAll(cookiesToSet) {
           cookiesToSet.forEach(({ name, value }) =>
-            request.cookies.set(name, value),
+            request.cookies.set(name, value)
           );
           response = NextResponse.next({
             request,
           });
           cookiesToSet.forEach(({ name, value, options }) =>
-            response.cookies.set(name, value, options),
+            response.cookies.set(name, value, options)
           );
         },
       },
-    },
+    }
   );
 
   // This will refresh session if expired - required for Server Components
-  // https://supabase.com/docs/guides/auth/server-side/nextjs
   const user = await supabase.auth.getUser();
 
   // protected routes
@@ -42,10 +41,10 @@ export const updateSession = async (request: NextRequest) => {
   }
 
   const hasPendingEstimate = request.cookies.get('pendingCatCostEstimate');
-  
+
   if (request.nextUrl.pathname === '/estimate' && !user.error && hasPendingEstimate) {
     response.cookies.delete('pendingCatCostEstimate');
-    
+
     return NextResponse.redirect(new URL('/protected/estimates', request.url));
   }
 

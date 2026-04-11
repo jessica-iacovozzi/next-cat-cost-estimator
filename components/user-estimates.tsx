@@ -184,7 +184,7 @@ export default function UserEstimates() {
     if (estimates.length > 0) return (
         <>
         <div className="flex flex-col gap-4 md:flex-row justify-between w-full lg:mx-24">
-            <h1 className="text-xl md:text-3xl flex-1 font-bold">My Custom Estimates</h1>
+            <h1 className="font-display text-xl md:text-3xl flex-1 font-semibold">My Custom Estimates</h1>
             <Link href="/estimate">
                 <Button aria-label="Create new estimate" variant="destructive" onClick={() => {localStorage.removeItem("catCostBreakdown")}}>
                     Create new estimate
@@ -218,7 +218,7 @@ export default function UserEstimates() {
                             })}  />
                     </DialogContent>
                 </Dialog>
-                <Card className="flex-1 w-full shadow-md rounded-xl flex flex-col h-full">
+                <Card className="flex-1 w-full flex flex-col h-full">
                 <CardHeader className="flex flex-col">
                     <div className="flex items-center mb-2 md:mb-0 md:justify-between">
                         <CardTitle className="px-3 w-2/3 md:w-auto">{estimateNames[index]}</CardTitle>
@@ -264,14 +264,14 @@ export default function UserEstimates() {
                                         setDragOverExpense(null);
                                     }
                                 }}
-                                className={dragOverExpense?.id === item.id ? 'bg-slate-100' : ''}
+                                className={dragOverExpense?.id === item.id ? 'bg-accent' : ''}
                             >
-                                <td className="w-10 border-b border-slate-200 text-center cursor-move">
+                                <td className="w-10 border-b border-border/60 text-center cursor-move">
                                     <div className="flex justify-center items-center">
-                                        <GripHorizontal size={16} className="text-slate-500" />
+                                        <GripHorizontal size={16} className="text-muted-foreground" />
                                     </div>
                                 </td>
-                                <td className="p-3 border-b border-slate-200">
+                                <td className="p-3 border-b border-border/60">
                                     <input
                                         type="text"
                                         aria-label="Expense name"
@@ -291,10 +291,10 @@ export default function UserEstimates() {
                                                 return estimateArray;
                                             }));
                                         }}
-                                        className={`block w-full text-sm text-slate-800 ${editingExpenseIds.includes(item.id) ? 'bg-slate-50 focus:outline-none focus:ring-1 focus:ring-slate-300' : 'bg-transparent focus:outline-none'} border-none rounded px-2 py-1 ${!editingExpenseIds.includes(item.id) ? 'cursor-default' : ''}`}
+                                        className={`block w-full text-sm text-foreground ${editingExpenseIds.includes(item.id) ? 'bg-accent/50 focus:outline-none focus:ring-1 focus:ring-primary/30' : 'bg-transparent focus:outline-none'} border-none rounded px-2 py-1 ${!editingExpenseIds.includes(item.id) ? 'cursor-default' : ''}`}
                                     />
                                 </td>
-                                <td className="p-3 border-b border-slate-200 w-[10%]">
+                                <td className="p-3 border-b border-border/60 w-[10%]">
                                     <input
                                         type="number"
                                         value={item.cost}
@@ -314,10 +314,10 @@ export default function UserEstimates() {
                                                 return estimateArray;
                                             }));
                                         }}
-                                        className={`block w-full text-sm text-end text-slate-800 ${editingExpenseIds.includes(item.id) ? 'bg-slate-50 focus:outline-none focus:ring-1 focus:ring-slate-300' : 'bg-transparent focus:outline-none'} border-none rounded px-2 py-1 ${!editingExpenseIds.includes(item.id) ? 'cursor-default' : ''}`}
+                                        className={`block w-full text-sm text-end text-foreground ${editingExpenseIds.includes(item.id) ? 'bg-accent/50 focus:outline-none focus:ring-1 focus:ring-primary/30' : 'bg-transparent focus:outline-none'} border-none rounded px-2 py-1 ${!editingExpenseIds.includes(item.id) ? 'cursor-default' : ''}`}
                                     />
                                 </td>
-                                <td className="p-3 border-b border-slate-200 w-10 text-center">
+                                <td className="p-3 border-b border-border/60 w-10 text-center">
                                     <button 
                                         onClick={() => {
                                             if (editingExpenseIds.includes(item.id)) {
@@ -337,17 +337,17 @@ export default function UserEstimates() {
                                                 toggleEditMode(item.id);
                                             }
                                         }}
-                                        className="text-slate-500 hover:text-green-500 transition-colors"
+                                        className="text-muted-foreground hover:text-primary transition-colors"
                                         aria-label={editingExpenseIds.includes(item.id) ? "Save expense" : "Edit expense"}
                                         disabled={updatingExpenseIds.includes(item.id)}
                                     >
                                         {editingExpenseIds.includes(item.id) ? <Check size={16} /> : <Pencil size={16} />}                                        
                                     </button>
                                 </td>
-                                <td className="p-3 border-b border-slate-200 w-10 text-center">
+                                <td className="p-3 border-b border-border/60 w-10 text-center">
                                     <button 
                                         onClick={() => handleDeleteExpense(item.id)}
-                                        className="text-slate-500 hover:text-red-500 transition-colors"
+                                        className="text-muted-foreground hover:text-destructive transition-colors"
                                         aria-label="Delete expense"
                                         disabled={updatingExpenseIds.includes(item.id)}
                                     >
@@ -359,20 +359,20 @@ export default function UserEstimates() {
                         </tbody>
                         <tfoot>
                         <tr>
-                            <td className="w-10 border-t border-slate-300"></td>
-                            <td className="p-4 text-left font-bold text-red-600 border-t border-slate-300">
+                            <td className="w-10 border-t border-border"></td>
+                            <td className="p-4 text-left font-bold text-primary border-t border-border">
                             Total:
                             </td>
-                            <td className="p-4 text-end font-semibold text-red-600 border-t border-slate-300">
+                            <td className="p-4 text-end font-semibold text-primary border-t border-border">
                             {estimate.reduce((acc, item) => acc + item.cost, 0)}$
                             </td>
-                            <td className="w-10 border-t border-slate-300"></td>
+                            <td className="w-10 border-t border-border"></td>
                         </tr>
                         </tfoot>
                     </table>
                     <Button
                         aria-label="Delete estimate"
-                        className="w-full bg-red-500 hover:bg-red-600" 
+                        className="w-full" variant="destructive" 
                         onClick={async () => {
                             setIsLoading(true);
                             try {
@@ -426,7 +426,7 @@ export default function UserEstimates() {
     return (
         <>
         <div className="flex flex-col gap-4 md:flex-row justify-between w-full lg:mx-24">
-            <h1 className="text-xl md:text-3xl flex-1 font-bold">My Custom Estimates</h1>
+            <h1 className="font-display text-xl md:text-3xl flex-1 font-semibold">My Custom Estimates</h1>
             <Link href="/estimate">
                 <Button aria-label="Create new estimate" variant="destructive" onClick={() => {localStorage.removeItem("catCostBreakdown")}}>
                     Create new estimate
